@@ -116,7 +116,7 @@ input,select,textarea{font-size:16px!important;-webkit-appearance:none;appearanc
   position:sticky;top:0;z-index:10;
 }
 .th{
-  color:#000;font-family:Arial;font-size:11px;font-weight:bold;
+  color:#000;font-family:Arial;font-size:12px;font-weight:bold;
   padding:9px 4px;text-align:center;
   border-right:1px solid rgba(0,0,0,.1);
 }
@@ -124,7 +124,7 @@ input,select,textarea{font-size:16px!important;-webkit-appearance:none;appearanc
 
 /* TABLE */
 .tbl-scroll{overflow-y:auto;max-height:56vh;-webkit-overflow-scrolling:touch;}
-table{width:100%;border-collapse:collapse;font-family:Arial;font-size:11px;table-layout:fixed;}
+table{width:100%;border-collapse:collapse;font-family:Arial;font-size:12px;table-layout:fixed;}
 td{text-align:center;padding:5px 3px;border-bottom:1px solid rgba(0,0,0,.2);}
 
 tr.bull-odd  td{background:rgb(26,35,50); color:rgb(170,200,255);}
@@ -136,7 +136,7 @@ tr.bear-odd  td{background:rgb(26,35,50); color:rgb(170,200,255);}
 @media(max-width:400px){
   .param-label{font-size:12px;padding:8px 10px;}
   .btn{font-size:12px;padding:12px 6px;}
-  .th{font-size:9px;}
+  .th{font-size:10px;}
   td{font-size:9px;padding:4px 2px;}
 }
 </style>
@@ -261,7 +261,7 @@ function render(margin){
     if(gate===0){tr.className='open-row';tr.id='open-row';}
     else if(gate>0){tr.className=dist%2===1?'bull-odd':'bull-even';}
     else{tr.className=dist%2===0?'bear-even':'bear-odd';}
-    tr.innerHTML=`<td>${gate===0?'<b>0</b>':gate}</td><td>${price.toFixed(2)}</td><td>${pnlStr}</td><td>${pctStr}</td>`;
+    tr.innerHTML=`<td>${gate===0?'<b>0</b>':gate}</td><td>${price.toFixed(4)}</td><td>${pnlStr}</td><td>${pctStr}</td>`;
     tb.appendChild(tr);
   }
 }
