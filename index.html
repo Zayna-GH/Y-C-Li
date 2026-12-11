@@ -24,7 +24,8 @@ h1{text-align:center;font-size:16px;color:rgb(255,255,255);margin:0 0 8px;font-w
 .grid>.lb{justify-content:flex-start;text-align:left;white-space:pre-line;line-height:1.3;font-weight:600;flex-wrap:nowrap;gap:2px}
 .lb span{min-width:0}
 .info{flex:none}
-.hd{font-size:15px;font-weight:700;min-height:36px!important}
+.hd{font-size:16px;font-weight:700;min-height:36px!important}
+.grid>.lb.ttl{font-size:16px;font-weight:700;color:rgb(170,200,255)}
 .hd.lose{color:rgb(240,81,91)}.hd.win{color:rgb(46,189,133)}
 .orange{color:rgb(245,166,35)!important}
 .up{color:rgb(46,189,133)}.down{color:rgb(240,81,91)}
@@ -53,7 +54,7 @@ input:focus,select:focus{box-shadow:0 0 0 2px rgba(32,198,210,.3)}
 @media (max-width:480px){
 .grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}
 .grid>div{font-size:12.5px}
-.grid>.hd{font-size:15px}
+.grid>.hd{font-size:16px}
 input,select{font-size:12.5px}
 .info{padding:0 3px;min-width:0;min-height:0;font-size:12.5px}
 }
@@ -61,7 +62,6 @@ input,select{font-size:12.5px}
 </head>
 <body>
 <div class="container">
-<h1>交易倉位</h1>
 <div class="grid" id="grid"></div>
 
 <div class="buttons">
@@ -84,7 +84,7 @@ const DEF={s:{3:'20',4:'50',5:'60000',7:'59928.04',9:'50%',19:'0.060%',20:'0.060
 l:{3:'20',4:'50',5:'60000',7:'60072.04',9:'50%',19:'0.060%',20:'0.060%',22:'0.011%',24:'',25:'',26:''}};
 const INTYPE={3:'b',4:'b',5:'b',7:'b',9:'b',19:'b',20:'b',22:'b',24:'c',25:'c',26:'c'};
 const $=id=>document.getElementById(id);
-let h=`<div class="lb"></div>`+COLS.map(c=>`<div class="hd ${c.cls}">${c.k}</div>`).join('');
+let h=`<div class="lb ttl">交易倉位</div>`+COLS.map(c=>`<div class="hd ${c.cls}">${c.k}</div>`).join('');
 for(let n=2;n<=26;n++){
  h+=`<div class="lb${n==6?' orange':''}"><span>${LB[n]}</span>${NOTE[n]?`<button class="info${n==6?' orange':''}" data-i="${n}" aria-label="說明" aria-expanded="false">ⓘ</button>`:''}</div>`;
  for(const c of COLS){
